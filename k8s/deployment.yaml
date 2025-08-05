@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: malamhomework-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: malamhomework
+  template:
+    metadata:
+      labels:
+        app: malamhomework
+    spec:
+      containers:
+      - name: malamhomework
+        image: malamhomework:latest
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 3000
